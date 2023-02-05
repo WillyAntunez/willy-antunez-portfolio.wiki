@@ -1,7 +1,6 @@
 # Portfolio - By Willy Antunez
 
-En este documento voy a intentar dar una breve introduccion sobre de qué se trata este proyecto y sus características.
-
+En este documento voy a intentar dar una breve introducción sobre de qué se trata este proyecto y sus características.
 
 ### Tecnologías utilizadas:
 * React con Vite: Como framework de JavaScript, permitiéndome el uso de herramientas como los hooks, React context, custom Hooks, portal, etc.

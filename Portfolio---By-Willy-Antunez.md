@@ -152,6 +152,23 @@ Nos ayuda a manejar los elementos de el formulario de contacto, maneja las valid
 * wasFormSubmited: es true o false dependiendo si el formulario ya fue llamado.
 * setFormSubmited: es una funcion que setea el wasFormSubmited a true.
 
+## Context
+En este projecto no fue necesario (al menos en primera instancia) el uso de Redux para manejar el estado, aunque sería bueno implementarlo en un futuro.
+Nuestro context maneja un único propósito y es comunicar a los componentes la data de mi perfil profesional (skills, contacto, etc) a travez de el profileContext.
 
+### profileContext
+Esparce un archivo data.js que como si de una API se tratase esparce por los distintos componentes del sitio los datos de mi perfil profesional relativos a proyectos, habilidades e información de contacto, que está propensa a cambiar de una forma constante, si se quisiese modificar esos datos del sitio sería tan fácil como modificar el archivo data.js que se encuentra dentro de la carpeta /src/data.
 
-
+### Data.js 
+Lo unico que hace este archivo es exportar un objeto. este objeto contiene:
+* cvUrl: url del cv
+* social: contiene los enlaces a mis distintas redes sociales y perfil de github
+* skills: contiene dos objetos:
+1. techSkills: array de skills, cada skill tiene un name y un domainPercent
+2. softSkills: array de skills, cada skill es un objeto que unicamente tiene un name
+* Projects: array de proyectos, cada proyecto es un objeto con las siguientes caracteristicas:
+1. title: nombre del proyecto
+2. description: descripcion breve del proyecto
+3. id: id del proyecto y nombre del archivo .png de la vista previa del proyecto ubicado en la carpeta /public/projects/
+4. repoUrl: url del repositorio del proyecto
+5. previewUrl: url de la preview del proyecto, este campo es opcional, si no se agrega el boton para ir a la vista previa no va a aparecer

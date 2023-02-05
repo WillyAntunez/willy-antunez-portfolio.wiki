@@ -94,7 +94,68 @@ El modal utiliza un portal para renderizarse en el div con el id "modal", esta e
 ### Footer:
 Es un componente completamente estático que solo muestra mi nombre y un mensaje de derechos de autor.
 
-## Hooks
+
+## Custom hooks
+Para este proyecto tuve la necesidad de utilizar varios custom hooks para facilitar la lectura de mis componentes. Todos los custom hooks están en la carpeta /src/hooks y estan exportado por un archivo de barril (index.js)
+
+### useMotion:
+El hook que más dolores de cabeza me causó, este hook es utilizado únicamente por el componente start para utilizar los sensores de movimiento de los dispositivos móviles para animar los elementos de este componente.
+Su principal complejidad radica en que funciona tanto para Android como para Iphone.
+**HTTPS:** necesita https para que puedan funcionar los sensores en Iphone (de lo contrario no obtendrá los permisos necesarios)
+
+**Entradas**
+* No necesita ninguna entrada.
+
+**¿Qué retorna?**
+* enableMotion: Funcion que solicita permiso al dispositivo para utilizar los sensores de movimiento
+* showPermBtn: Funcion que nos dice si es necesario solicitar la interacción del usuario (boton) para pedir permiso para usar los sensores
+* motion1: Nivel de movimiento 1 (se le asigna al atributo style de el elemento)
+* motion2: Nivel de movimiento 2 (se le asigna al atributo style de el elemento)
+* motion3: Nivel de movimiento 3 (se le asigna al atributo style de el elemento)
+
+### useUnlock:
+Se encarga de la animación del efecto bloqueo y desbloqueo de el componente Start. 
+
+**¿Que retorna?**
+* unLockEvents: objeto con los diferentes eventos (handleTouchEnd, handleTouchMove, handleTouchStart)
+* elementMoving: valor con la posicion para asignar a la etiqueta style (valor del 0 al 100) (0: bloqueado, 100: desbloqueado)
+* transitionSpeed: velocidad de movimiento cuando el componente se esta moviendo despues de haberlo soltado con el dedo
+* isUp: true si el componente esta arriba false si esta abajo
+* lock: funcion para efecto bloqueo (opcional: recibe velocidad de desbloqueo como string ej: ".4s")
+* unLock: funcion para efecto desbloqueo (opcional: recibe velocidad de desbloqueo como string ej: ".4s")
+
+### useIdScrollSpy
+Recibe un objeto de configuracion y retorna el elemento sobre el que está activo en el scroll (el que más aparece en pantalla o el primero).
+
+**¿Que recibe?**
+* un objeto con las siguientes características:
+1. ids: un arreglo con todos los ids de los elementos en forma de string
+2. initialValue: el elemento que aparece activo por defecto
+
+**¿Qué retorna?**
+* activeScrollElement: un string con el id del elemento mas visible en pantalla.
+
+### UseForm
+Nos ayuda a manejar los elementos de el formulario de contacto, maneja las validaciones y el estado de los datos.
+
+**¿Qué recibe?**
+* Un Array de objetos, en el que cada objeto es la configuración para un input, ese objeto tiene las siguientes propiedades:
+1. name: el nombre del input (obligatorio)
+2. regexValidators: un array de arrays, cada array es un validador que tiene en su primera posicion una expresion regular que va a validar ese input y la segunda posicion es el mensaje en caso de que esa expresion falle (de false al hacerle un test)
+2. initialValue: el valor inicial que puede tener ese input
+
+**¿Qué retorna?**
+* un objeto por cada input que le pasemos en el config, que contiene un value ([name].value) con el valor de el input actualmente y un notvalid ([name].notValid) que es undefined si es valido y un string con un mensaje de la razon por la que no es valido.
+* formState: contiene todos los valores de los inputs
+* onInputChange: Método que le vamos a poner a todos los inputs (va a leer el atributo name de cada input para saber cual es, ese name debe ser el mismo que le pasamos en la configuracion)
+* isFormValid: es true o false, dependiendo de si algun input contiene un dato no válido.
+* wasFormSubmited: es true o false dependiendo si el formulario ya fue llamado.
+* setFormSubmited: es una funcion que setea el wasFormSubmited a true.
+
+
+
+
+
 
 
 

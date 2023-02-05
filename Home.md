@@ -2,6 +2,16 @@
 
 En este documento voy a intentar dar una breve introducción sobre de qué se trata este proyecto y sus características.
 
+### Live preview del proyecto
+Mira el proyecto cobrar vida en esta live preview desplegada en Github Pages:
+
+[https://willyantunez.github.io/willy-antunez-portfolio/](https://willyantunez.github.io/willy-antunez-portfolio/)
+
+### Diseño original en figma
+Así es, todo estaba planeado
+
+[https://www.figma.com/file/8UyJPdu6Pm0cMGWuyequk4/Willy-Antunez---Portfolio?node-id=0%3A1&t=YxWql8e6gsi5J4Cs-1](https://www.figma.com/file/8UyJPdu6Pm0cMGWuyequk4/Willy-Antunez---Portfolio?node-id=0%3A1&t=YxWql8e6gsi5J4Cs-1)
+
 ### Tecnologías utilizadas:
 * React con Vite: Como framework de JavaScript, permitiéndome el uso de herramientas como los hooks, React context, custom Hooks, portal, etc.
 * Preprocesador SCSS: Para escribir SCSS de una forma más eficiente utilizando le metodología BEM.
